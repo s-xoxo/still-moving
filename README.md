@@ -22,6 +22,19 @@ npm run build      # 타입 검사 + 프로덕션 번들 (dist/)
 npm test           # 물리 계산 단위 테스트 (vitest)
 ```
 
+## 배포
+
+```bash
+# Docker (nginx가 5871 포트로 정적 서빙)
+docker build -t still-moving .
+docker run -d --name still-moving -p 5871:5871 --restart unless-stopped still-moving
+
+# 또는
+docker compose up -d --build
+```
+
+pm2를 쓴다면 빌드 후 `pm2 serve dist 5871 --name still-moving --spa`.
+
 ## 조작
 
 - 하단 카드 클릭 또는 키보드 `1`~`4`: 기준계 전환

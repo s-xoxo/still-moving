@@ -1,0 +1,8 @@
+services:
+  still-moving:
+    build: .
+    image: still-moving:latest
+    container_name: still-moving
+    ports:
+      - "5871:5871"
+    restart: unless-stopped
